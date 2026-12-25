@@ -1,0 +1,14 @@
+{
+  "description": "Independent companion agent for Hevy: reads workout history, proposes the next session with receipts, writes routines only after user approval.",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "name": "nextset-agent",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "version": "0.2.0"
+}

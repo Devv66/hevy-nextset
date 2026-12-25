@@ -1,0 +1,30 @@
+# Render blueprint for NextSet Agent.
+# Zero dependencies, plain Node, so there is no build step to speak of.
+# Secrets are set in the Render dashboard, never in this file.
+services:
+  - type: web
+    name: nextset-agent
+    runtime: node
+    plan: free
+    buildCommand: echo "no build step, zero dependencies"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Set these three in the dashboard after the Hevy OAuth app exists.
+      # HEVY_REDIRECT_URI must match the portal value character for character:
+      # https://<live-domain>/oauth/callback
+      - key: HEVY_CLIENT_ID
+        sync: false
+      - key: HEVY_CLIENT_SECRET
+        sync: false
+      - key: HEVY_REDIRECT_URI
+        sync: false
+      # 32 random bytes (base64 or hex), operator-generated, dashboard only.
+      # Without it sessions are memory-only and health says so. On the free
+      # plan the filesystem is ephemeral, so encrypted persistence also
+      # needs a persistent disk (SESSION_STORE_PATH) or sessions end on
+      # restart and users reconnect; tokens are never stored in plain text.
+      - key: SESSION_ENCRYPTION_KEY
+        sync: false

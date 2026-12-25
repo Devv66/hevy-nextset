@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NextSet Agent - your next Hevy session, with receipts</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>NextSet Agent</h1>
+    <p class="tagline">An independent companion for Hevy. It reads your training history,
+    explains what it sees, and proposes your next session. Nothing is written to your
+    Hevy account until you approve it.</p>
+    <div class="actions">
+      <a class="button primary" href="/oauth/start">Connect Hevy</a>
+      <button class="button" id="demoBtn" type="button">See demo data</button>
+      <button class="button" id="disconnectBtn" type="button" hidden>Disconnect and delete my data</button>
+    </div>
+    <p class="fineprint">Demo data is sample data, clearly labelled. It is never presented as your real training.</p>
+  </header>
+
+  <main id="app" hidden>
+    <p class="banner" id="demoBanner" hidden>Demo mode: sample workouts, not a real Hevy account.</p>
+    <section class="stats" id="stats"></section>
+    <p class="fineprint" id="dataQuality"></p>
+    <section id="insights"></section>
+    <section>
+      <h2>What the agent sees</h2>
+      <div id="exercises" class="grid"></div>
+    </section>
+    <section>
+      <h2>Proposed next session</h2>
+      <p class="fineprint">Approve, edit or reject each change. In the live app, approved
+      changes are written to Hevy as a routine only after you confirm the diff.</p>
+      <div id="proposals"></div>
+      <div class="actions">
+        <button class="button" id="previewBtn" type="button">Preview routine diff</button>
+        <button class="button primary" id="writeBtn" type="button">Write approved changes to Hevy</button>
+      </div>
+      <div id="diff"></div>
+      <p id="writeStatus" class="fineprint" role="status"></p>
+    </section>
+    <section>
+      <h2>Privacy, in plain words</h2>
+      <p>Your data is used only to produce the recommendations you ask for. It is not
+      sold, not compared with other users, and not used to train AI models. Disconnecting
+      deletes your stored data. The analysis engine is deterministic and runs on our
+      server, so no external AI provider receives your workouts by default.
+      Full text on the <a href="/privacy">privacy page</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="fineprint"><a href="/privacy">Privacy</a> |
+    <a href="/terms">Terms</a> |
+    Independent companion, not made by Hevy.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
